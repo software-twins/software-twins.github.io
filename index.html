@@ -1,565 +1,563 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sergei Alekseev — Software Twins</title>
-<meta name="description" content="Dr. Sergei Alekseev — Lead Software Engineer & Architect. Real-time systems, software-twins methodology, MedTech, industrial IoT, automotive.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Sergei Alekseev, Software-Twins</title>
+<meta name="description" content="Softwarearchitekturen für Betrieb, Auslegung und Simulation technischer Systeme: Methodik, Projekte und Publikationen.">
 <style>
-  :root{
-    --bg: #14181c;
-    --bg-alt: #191f25;
-    --rule: #2a323b;
-    --rule-soft: #232a31;
-    --text: #e9e7e2;
-    --text-dim: #93a0ac;
-    --text-faint: #5c6870;
-    --ember: #c1541f;
-    --ember-light: #e08a52;
-    --ember-glow: rgba(193,84,31,0.16);
-    --cyan: #4fa79a;
-    --cyan-soft: rgba(79,167,154,0.14);
-    --max: 760px;
-    --rail-w: 220px;
-  }
 
-  *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior: auto; }
-    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-  }
-
-  body{
-    margin:0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1,h2,h3{
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    line-height: 1.15;
-    margin: 0;
-    color: var(--text);
-  }
-
-  a{ color: var(--ember-light); text-decoration: none; border-bottom: 1px solid rgba(224,138,82,0.35); }
-  a:hover{ border-bottom-color: var(--ember-light); }
-  a:focus-visible, button:focus-visible{ outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 2px; }
-
-  code{ font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; }
-
-  /* ---------- layout shell ---------- */
-  .shell{ display:flex; }
-
-  nav.rail{
-    position: fixed;
-    top:0; left:0; bottom:0;
-    width: var(--rail-w);
-    padding: 48px 0 48px 56px;
-    display:flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 22px;
-  }
-  nav.rail::before{
-    content:"";
-    position:absolute;
-    left:28px; top:10%; bottom:10%;
-    width:1px;
-    background: linear-gradient(to bottom, transparent, var(--rule) 15%, var(--rule) 85%, transparent);
-  }
-  nav.rail a{
-    font-size: 13px;
-    letter-spacing: 0.01em;
-    color: var(--text-faint);
-    border-bottom: none;
-    transition: color 0.2s ease;
-    position: relative;
-  }
-  nav.rail a::before{
-    content:"";
-    position:absolute;
-    left:-30px; top:50%;
-    width:6px; height:1px;
-    background: var(--text-faint);
-    transition: background 0.2s ease, width 0.2s ease;
-  }
-  nav.rail a.active{ color: var(--text); }
-  nav.rail a.active::before{ background: var(--ember-light); width:10px; left:-34px; }
-  nav.rail a:hover{ color: var(--text); }
-
-  main{ flex:1; min-width:0; }
-
-  @media (max-width: 980px){
-    nav.rail{ display:none; }
-  }
-
-  section{
-    padding: 96px 32px;
-    border-bottom: 1px solid var(--rule-soft);
-  }
-  section > .inner{ max-width: var(--max); margin: 0 auto; }
-  section:last-of-type{ border-bottom:none; }
-
-  .eyebrow{
-    font-size: 13px;
-    color: var(--text-dim);
-    margin-bottom: 14px;
-  }
-
-  /* ---------- hero ---------- */
-  .hero{
-    position:relative;
-    padding: 120px 32px 100px;
-    overflow:hidden;
-    border-bottom: 1px solid var(--rule-soft);
-  }
-  .hero::before{
-    content:"";
-    position:absolute; inset:0;
-    background-image:
-      radial-gradient(600px 400px at 82% 8%, var(--ember-glow), transparent 60%),
-      repeating-linear-gradient(115deg, rgba(79,167,154,0.05) 0px, rgba(79,167,154,0.05) 1px, transparent 1px, transparent 34px);
-    pointer-events:none;
-  }
-  .hero .inner{ position:relative; max-width: var(--max); margin:0 auto; }
-  .hero-kicker{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    color: var(--cyan);
-    letter-spacing: 0.04em;
-    margin-bottom: 22px;
-  }
-  .hero h1{
-    font-size: clamp(2.4rem, 5vw, 3.4rem);
-    letter-spacing: -0.01em;
-  }
-  .hero .role{
-    margin-top: 14px;
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-    color: var(--text-dim);
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
-    font-style: italic;
-  }
-  .hero p.lede{
-    margin-top: 28px;
-    max-width: 58ch;
-    font-size: 1.02rem;
-    color: var(--text);
-  }
-  .hero-links{
-    margin-top: 36px;
-    display:flex;
-    flex-wrap: wrap;
-    gap: 10px 28px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 13px;
-  }
-  .hero-links a{ color: var(--text-dim); border-bottom: 1px solid var(--rule); }
-  .hero-links a:hover{ color: var(--ember-light); border-bottom-color: var(--ember-light); }
-
-  /* ---------- profile ---------- */
-  #profile p{ color: var(--text); max-width: 62ch; }
-  #profile p + p{ margin-top: 18px; }
-
-  .fact-row{
-    margin-top: 40px;
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    border-top: 1px solid var(--rule-soft);
-    padding-top: 28px;
-  }
-  .fact-row div{ font-family:'IBM Plex Mono', monospace; }
-  .fact-row .num{ color: var(--ember-light); font-size: 1.5rem; display:block; }
-  .fact-row .label{ color: var(--text-dim); font-size: 12.5px; margin-top: 6px; }
-  @media (max-width: 560px){ .fact-row{ grid-template-columns: 1fr 1fr; } }
-
-  .role-row{
-    margin-top: 28px;
-    display:flex;
-    flex-wrap: wrap;
-    gap: 0;
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 13.5px;
-    color: var(--text);
-  }
-  .role-row span{ padding: 0 20px 0 0; position:relative; }
-  .role-row span + span{ padding-left: 20px; }
-  .role-row span + span::before{
-    content:"";
-    position:absolute; left:0; top:2px; bottom:2px;
-    width:1px;
-    background: var(--rule);
-  }
-  .role-caption{ margin-top: 10px; color: var(--text-faint); font-size: 13px; }
-
-  /* ---------- methodology ---------- */
-  #methodology .intro{ max-width: 66ch; color: var(--text); }
-  #methodology .caveat{ margin-top: 14px; color: var(--text-dim); font-size: 14px; max-width: 62ch; }
-
-  .principle-grid{
-    margin-top: 40px;
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  @media (max-width: 640px){ .principle-grid{ grid-template-columns: 1fr; } }
-  .principle-card{
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 26px;
-  }
-  .principle-card h4{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    color: var(--cyan);
-    font-weight: 500;
-    margin: 0 0 14px;
-  }
-  .principle-card ul{ margin: 0; padding-left: 18px; color: var(--text); font-size: 14.5px; }
-  .principle-card li + li{ margin-top: 10px; }
-
-  .process-strip{
-    margin-top: 48px;
-    display:grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border-top: 1px solid var(--rule-soft);
-    border-bottom: 1px solid var(--rule-soft);
-  }
-  .process-step{
-    padding: 22px 18px 22px 0;
-    border-right: 1px solid var(--rule-soft);
-  }
-  .process-step:last-child{ border-right:none; }
-  .process-step .step-num{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--ember-light);
-  }
-  .process-step .step-label{
-    margin-top: 8px;
-    font-size: 14px;
-    color: var(--text);
-    line-height: 1.4;
-  }
-  @media (max-width: 700px){
-    .process-strip{ grid-template-columns: 1fr 1fr; }
-    .process-step{ border-bottom: 1px solid var(--rule-soft); padding-right: 18px; }
-  }
-
-  .methodology-links{ margin-top: 32px; }
-
-  /* ---------- project ---------- */
-  .project-card{
-    border: 1px solid var(--rule);
-    background: var(--bg-alt);
-    border-radius: 6px;
-    padding: 36px;
-  }
-  .project-card h3{ font-size: 1.5rem; }
-  .project-tag{ color: var(--cyan); font-size: 0.95rem; margin-top: 8px; font-family:'Fraunces',serif; font-style: italic; }
-  .project-card p{ margin-top: 20px; color: var(--text); max-width: 66ch; }
-
-  .spec-grid{
-    margin-top: 28px;
-    display:grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px 28px;
-    font-size: 13.5px;
-  }
-  .spec-grid dt{ color: var(--text-faint); font-family:'IBM Plex Mono', monospace; font-size: 12px; }
-  .spec-grid dd{ margin:2px 0 0; color: var(--text); }
-  @media (max-width: 560px){ .spec-grid{ grid-template-columns: 1fr; } }
-
-  .code-block{
-    margin-top: 24px;
-    background: var(--bg);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 18px 20px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 13px;
-    color: var(--cyan);
-    overflow-x:auto;
-  }
-  .code-block .caption{
-    display:block;
-    color: var(--text-faint);
-    font-size: 11px;
-    margin-top: 12px;
-    font-family: 'IBM Plex Sans', sans-serif;
-  }
-  .code-block div{ white-space: pre; }
-  .code-block .fn{ color: var(--ember-light); }
-
-  .project-links{ margin-top: 28px; display:flex; gap: 14px; flex-wrap: wrap; }
-  .btn{
-    display:inline-block;
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 13px;
-    padding: 10px 18px;
-    border-radius: 4px;
-    border: 1px solid var(--rule);
-  }
-  .btn-primary{ background: var(--ember); color: #fbf3ec; border-color: var(--ember); border-bottom:none; }
-  .btn-primary:hover{ background: var(--ember-light); border-color: var(--ember-light); }
-  .btn-ghost{ color: var(--text-dim); border-bottom:none; }
-  .btn-ghost:hover{ color: var(--text); border-color: var(--text-dim); }
-
-  /* ---------- publications ---------- */
-  .pub-group + .pub-group{ margin-top: 44px; }
-  .pub-group h3{
-    font-size: 1rem;
-    font-family: 'IBM Plex Mono', monospace;
-    font-weight: 500;
-    color: var(--text-dim);
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--rule-soft);
-  }
-  .pub-list{ list-style:none; margin: 22px 0 0; padding:0; }
-  .pub-list li{ padding: 16px 0; border-bottom: 1px solid var(--rule-soft); }
-  .pub-list li:last-child{ border-bottom:none; }
-  .pub-title{ color: var(--text); font-size: 0.98rem; }
-  .pub-meta{ margin-top: 6px; color: var(--text-faint); font-size: 13px; }
-  .pub-meta .authors{ color: var(--text-dim); }
-  .tag-prep{
-    display:inline-block;
-    margin-left: 8px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 10.5px;
-    color: var(--cyan);
-    border: 1px solid var(--cyan-soft);
-    background: var(--cyan-soft);
-    padding: 2px 6px;
-    border-radius: 3px;
-    vertical-align: middle;
-  }
-
-  /* ---------- back to top ---------- */
-  .back-to-top{
-    padding: 40px 32px 56px;
-    text-align: center;
-  }
-  .back-to-top a{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    color: var(--text-faint);
-    border-bottom: none;
-  }
-  .back-to-top a:hover{ color: var(--ember-light); }
-
-  ::selection{ background: var(--ember-glow); color: var(--text); }
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(assets/inter.woff2) format('woff2')}
+:root{color-scheme:light;--paper:#fff;--ink:#26313c;--soft:#5a6672;--line:#16202b;--hair:#c9ced3;--hot:#c92f1b;--cold:#2f5f8f;--deep:#34495e;
+--card:#f3f5f7;--round:12px;
+--head:Inter,"Adwaita Sans","Segoe UI",Arial,sans-serif;--text:var(--head)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+html[lang=de] .en,html[lang=en] .de{display:none!important}
+h1,h2,h3,h4{font-family:var(--head);font-weight:300;letter-spacing:-.018em;margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(27px,2.7vw,36px)}h3{font-size:clamp(21px,1.9vw,25px);font-weight:400}
+sub{font-size:.7em;line-height:0}
+p,dd,td,figcaption{text-wrap:pretty}
+p{margin:0;max-width:66ch;hyphens:manual}
+a{color:var(--cold);text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.go a,.con a{border-radius:9px;transition:background .2s}
+.go a{display:inline-block;background:var(--card);padding:8px 16px;text-decoration:none}.go a:hover{background:#e4e9ee}
+.con a{text-decoration:none;padding:6px 10px;margin-inline:-10px}.con a:hover{background:var(--card)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:9px}
+.in{max-width:1320px;margin-inline:auto;padding-inline:clamp(16px,3vw,40px)}
+section{padding-block:clamp(48px,6.4vw,104px) 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="shell">
-  <nav class="rail" aria-label="Section navigation">
-    <a href="#profile" data-section="profile">Profile</a>
-    <a href="#methodology" data-section="methodology">Methodology</a>
-    <a href="#project" data-section="project">Project</a>
-    <a href="#publications" data-section="publications">Publications</a>
-  </nav>
+<style>
+.band{background:var(--deep);color:#fff;padding-bottom:clamp(30px,3.4vw,46px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding-block:18px;font:400 16px/1.3 var(--head)}
+.top b{font-weight:400;font-size:clamp(23px,2.2vw,30px);letter-spacing:-.015em;margin-right:auto}
+.top a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:9px;transition:background .2s}.top a:hover{background:rgb(255 255 255/.13)}
+.top nav{display:flex;flex-wrap:wrap;gap:0 2px}
+.lang{display:flex;gap:2px;padding:3px;border-radius:99px;background:rgb(255 255 255/.15)}
+@media(max-width:520px){.top nav{order:3;width:calc(100% + 24px);margin-inline:-12px}}
+.lang button{font:inherit;color:#fff;background:none;border:0;border-radius:99px;min-width:46px;min-height:36px;cursor:pointer;transition:background .2s}
+.lang button:hover{background:rgb(255 255 255/.12)}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.band :focus-visible{outline-color:#fff}
+.band .hero{container-type:inline-size}
+.band h1{font-size:clamp(27px,3.75cqi,46px);line-height:1.22;text-wrap:wrap;margin-top:clamp(22px,2.6vw,36px)}
+@media(min-width:900px){.band h1 .l1{display:block;white-space:nowrap}}
+</style>
+<div class="band"><header class="in top">
+  <b>Dr. Sergei Alekseev</b>
+  <nav><a href="#methodik"><span class="de">Methodik</span><span class="en" lang="en">Method</span></a><a href="#projekte"><span class="de">Projekte</span><span class="en" lang="en">Projects</span></a><a href="#forschung"><span class="de">Forschung und Lehre</span><span class="en" lang="en">Research and teaching</span></a><a href="#publikationen"><span class="de">Publikationen</span><span class="en" lang="en">Publications</span></a><a href="#kontakt"><span class="de">Kontakt</span><span class="en" lang="en">Contact</span></a></nav>
+  <div class="lang" role="group" aria-label="Sprache, Language">
+    <button type="button" id="b-de" aria-pressed="true" lang="de" aria-label="Deutsch">DE</button>
+    <button type="button" id="b-en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+  </div>
+</header>
+<div class="in"><div class="hero">
+  <h1><span class="de"><span class="l1"><span class="nb">Software-Engineering</span> und Softwarearchitekturen</span> für technische Systeme</span><span class="en" lang="en"><span class="l1">Software engineering and software architecture</span> for technical systems</span></h1>
+</div></div></div>
 
-  <main>
-    <header class="hero" id="top">
-      <div class="inner">
-        <div class="hero-kicker">software-twins</div>
-        <h1>Dr. Sergei Alekseev</h1>
-        <p class="role">Lead Software Engineer &amp; Architect — real-time systems &amp; software twins</p>
-        <p class="lede">I build deterministic, high-reliability software for MedTech, industrial IoT, and automotive — grounded in structural and dynamic twins of the physical systems a program has to control.</p>
-        <div class="hero-links">
-          <a href="https://github.com/software-twins" target="_blank" rel="noopener">github.com/software-twins</a>
-          <a href="https://linkedin.com/in/sergei-alekseev" target="_blank" rel="noopener">linkedin.com/in/sergei-alekseev</a>
-          <a href="mailto:info.sergei.alekseev@gmail.com">info.sergei.alekseev@gmail.com</a>
-        </div>
-      </div>
-    </header>
-
-    <section id="profile">
-      <div class="inner">
-        <div class="eyebrow">Profile</div>
-        <p>For more than fifteen years I've developed complex, highly robust software systems across MedTech, industrial IoT, and automotive — with a focus on real-time behavior and determinism. The core of my approach is the <a href="#methodology">software-twins methodology</a>: modeling the technical system a program controls, both structurally and dynamically, and using that model to drive performance and reliability decisions.</p>
-        <p>I pair deep hands-on development — C++20/23, Qt 6 — with technically grounded project planning, from requirements analysis through market launch, compliant with ISO 26262 and IEC 62304. I work the full range: focused six-to-eight-month builds with clear scope, and multi-year programs I carry end-to-end, from concept and business case through architecture, industrialization, and market launch. Evolution rather than revolution: change that's grounded in a real understanding of the code and the team.</p>
-
-        <div class="fact-row">
-          <div><span class="num">15+</span><span class="label">years, cross-industry</span></div>
-          <div><span class="num">C++20/23</span><span class="label">Qt 6, real-time</span></div>
-          <div><span class="num">ISO 26262</span><span class="label">IEC 62304 compliant</span></div>
-        </div>
-
-        <div class="role-row">
-          <span>Software Development</span>
-          <span>Software Engineering</span>
-          <span>Project Management</span>
-        </div>
-        <p class="role-caption">I deliver across all three — not handed off between them.</p>
-      </div>
-    </section>
-
-    <section id="methodology">
-      <div class="inner">
-        <div class="eyebrow">Methodology</div>
-        <p class="intro">Software twins are a specialized subclass of digital twins: software architectures that structurally and dynamically mirror the technical system they control, built from two correspondence principles and a repeatable synthesis process. The same approach extends naturally beyond a single controller — to distributed computing networks running across small, low-power nodes such as Raspberry Pi boards.</p>
-
-        <div class="principle-grid">
-          <div class="principle-card">
-            <h4>Structural correspondence</h4>
-            <ul>
-              <li>Every element of the software system has a counterpart in the technical system.</li>
-              <li>The properties of each software element correspond to the properties of its technical counterpart.</li>
-            </ul>
-          </div>
-          <div class="principle-card">
-            <h4>Dynamic correspondence</h4>
-            <ul>
-              <li>Software elements compute the characteristics of the processes occurring in their technical counterparts.</li>
-              <li>The timing diagrams of the software's operating algorithms correspond to the timing diagrams of the technical system's process dynamics.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="process-strip">
-          <div class="process-step"><span class="step-num">01</span><div class="step-label">Decompose the technical system into its elements</div></div>
-          <div class="process-step"><span class="step-num">02</span><div class="step-label">Simplify by applying a system of assumptions</div></div>
-          <div class="process-step"><span class="step-num">03</span><div class="step-label">Generate the software abstraction of each element</div></div>
-          <div class="process-step"><span class="step-num">04</span><div class="step-label">Bind structurally and informationally into the running system</div></div>
-        </div>
-
-        <p class="caveat">This framework is my own supplement to the field, developed and validated across commercial AR/VR platforms — it doesn't conflict with official digital-twin concepts and standards, only extends them with a concrete build process.</p>
-
-        <div class="methodology-links">
-          <a class="btn btn-primary" href="software-twins-methodology.pdf" target="_blank" rel="noopener">Download the methodology (PDF)</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="project">
-      <div class="inner">
-        <div class="eyebrow">Featured project</div>
-        <div class="project-card">
-          <h3>FlameSim</h3>
-          <p class="project-tag">CPU-based Eulerian fluid solver for real-time and embedded applications</p>
-          <p>A numerical library for simulating continuous media, written in C++23 for CPU execution rather than GPU. The mathematical core is a grid-based Eulerian solver for incompressible flow: the fractional-step (projection) method on a staggered (MAC) grid keeps the velocity field divergence-free and removes checkerboard pressure artifacts — the predictability that makes it a candidate for real-time and embedded use, where the computational budget has to stay under control.</p>
-          <p>The Godot integration in the public repository is a demonstrator, not the point — the solver itself is engine-agnostic C++ and can be dropped into any project or embedded platform.</p>
-
-          <dl class="spec-grid">
-            <div><dt>Language</dt><dd>C++23</dd></div>
-            <div><dt>Grid</dt><dd>Staggered (MAC)</dd></div>
-            <div><dt>Method</dt><dd>Fractional-step projection</dd></div>
-            <div><dt>Integration</dt><dd>Godot 4 · GDExtension</dd></div>
-          </dl>
-
-          <div class="code-block">
-<div><span class="fn">add_force</span>(cx, cy, fx, fy, dt)</div>
-<div><span class="fn">add_density</span>(cx, cy, amount, dt)</div>
-<div><span class="fn">set_obstacle</span>(x, y, is_solid)</div>
-<span class="caption">core simulation interface</span>
-          </div>
-
-          <div class="project-links">
-            <a class="btn btn-primary" href="https://github.com/software-twins/godot-eulerian-flame" target="_blank" rel="noopener">View on GitHub</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="publications">
-      <div class="inner">
-        <div class="eyebrow">Publications</div>
-
-        <div class="pub-group">
-          <h3>Journal articles</h3>
-          <ul class="pub-list">
-            <li>
-              <div class="pub-title">Smoothed-Particle Hydrodynamics Method for Physical Simulation of Non-Stationary Temperature Fields <span class="tag-prep">in preparation</span></div>
-              <div class="pub-meta"><span class="authors">S. Alekseev</span></div>
-            </li>
-            <li>
-              <div class="pub-title">Methodology of Software System Simulation Development for Virtual/Augmented Reality Systems</div>
-              <div class="pub-meta"><span class="authors">S. Alekseev</span> — International Review on Modeling and Simulation (IREMOS), Vol. 11, No. 4, 2018, pp. 252–258</div>
-            </li>
-            <li>
-              <div class="pub-title">Method for the Development of Self-Contained Breathing Apparatus Using Computer Modeling</div>
-              <div class="pub-meta"><span class="authors">V. G. Matveikin, E. N. Tugolukov, S. Yu. Alekseev, A. Yu. Zakharov</span> — International Journal of Engineering &amp; Technology, 7(3.14), 2018, pp. 481–486</div>
-            </li>
-            <li>
-              <div class="pub-title">Visualization Technology and Tool Selection Methods for Solving Adaptive Training Complex Structural-Parametric Synthesis Problems</div>
-              <div class="pub-meta"><span class="authors">M. N. Krasnyanskiy, A. D. Obukhov, S. Y. Alekseev</span> — Journal of Computing and Information Science in Engineering, 2020, No. 4, 041001</div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="pub-group">
-          <h3>Conference proceedings</h3>
-          <ul class="pub-list">
-            <li>
-              <div class="pub-title">Development of a Virtual Training Complex for Training Personnel of Industrial Enterprises in the Rules of Operation of Insulating Breathing Apparatus</div>
-              <div class="pub-meta"><span class="authors">A. Obukhov, M. Krasnyanskiy, M. Novikova, T. Dyachkova</span> — SGEM 2019 Conference Proceedings, ISBN 978-619-7408-78-2, pp. 225–232</div>
-            </li>
-            <li>
-              <div class="pub-title">Computer Simulation of the Gas Mixture Mixing Process in the Training Simulator of a Self-Rescuer</div>
-              <div class="pub-meta"><span class="authors">A. Obukhov, D. Dedov, S. Alekseev, M. Novikova, T. Dyachkova</span> — SGEM 2019 Conference Proceedings, Vol. 19, pp. 151–158</div>
-            </li>
-            <li>
-              <div class="pub-title">Virtual Training Complex for Breathing Skills Practice in Self-Rescuers</div>
-              <div class="pub-meta"><span class="authors">S. Karpov, S. Alekseev, A. Glebov, A. Arhipov, A. Suikhin</span> — SGEM 2018 Conference Proceedings, Vol. 18, pp. 1021–1027</div>
-            </li>
-            <li>
-              <div class="pub-title">A New Wireless Imitator of Mine Insulating Self-Rescuer</div>
-              <div class="pub-meta"><span class="authors">S. Karpov, S. Alekseev, A. Glebov, A. Arhipov, A. Suikhin</span> — SGEM 2018 Conference Proceedings, Vol. 18, pp. 33–39</div>
-            </li>
-            <li>
-              <div class="pub-title">Development of Algorithmic and Mathematical Support of Adaptive Training Complexes</div>
-              <div class="pub-meta"><span class="authors">D. Dedov, M. Krasnyanskiy, A. Zakharov</span> — SGEM 2018 Conference Proceedings, Vol. 18, pp. 279–286</div>
-            </li>
-            <li>
-              <div class="pub-title">Computer Model of Nonstationary Heat Exchange</div>
-              <div class="pub-meta"><span class="authors">E. Tugolukov, S. Alekseev, V. Nemtinov, S. Karpov, A. Zakharov</span> — SGEM 2017 Conference Proceedings, Vol. 1, pp. 223–229</div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <div class="back-to-top">
-      <a href="#top">↑ Back to top</a>
-    </div>
-  </main>
+<main>
+<style>
+.nb{white-space:nowrap}
+.meth h2+div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.6vw,36px) 40px;margin-top:clamp(16px,1.8vw,24px)}
+.meth p{font-size:clamp(17px,1.35vw,19px);line-height:1.55;max-width:none}
+.meth p:nth-child(-n+2){grid-column:1/-1;font-size:clamp(19px,1.7vw,23px);font-weight:300;line-height:1.5}
+@media(max-width:800px){.meth h2+div{grid-template-columns:minmax(0,1fr)}}
+.twins{display:grid;grid-template-columns:minmax(0,330px) minmax(0,595px);justify-content:space-evenly;gap:28px 56px;align-items:start;margin-top:clamp(30px,3.2vw,46px);padding:clamp(18px,2.6vw,36px);background:var(--card);border-radius:16px}
+.twins figure{margin:0}
+.twins figcaption{font:400 18px/1.3 var(--head);color:var(--ink);text-align:center;margin-bottom:18px}
+.twins svg{display:block;width:100%;height:auto;overflow:visible}
+.twins .narrow{display:none}
+.twins .n{fill:#fff;stroke:#7e95b3;stroke-width:1.2;cursor:pointer;transition:fill .35s,stroke .35s}
+.twins .leaf{fill:#dde6f1}
+.twins .n.on{fill:#a9c1e2;stroke:var(--deep)}
+.twins .own{fill:none;stroke:#9aacc4;stroke-width:1.2;pointer-events:none}
+.twins .own.on{stroke:var(--deep);stroke-width:2.2}
+.twins .bar{fill:none;stroke:#7e95b3;stroke-width:1.2;pointer-events:none}
+.twins .talk{fill:none;stroke:var(--deep);stroke-width:1.5;pointer-events:none;transition:stroke .35s}
+.twins .talk.on{stroke:var(--hot);stroke-width:2.4}
+.twins .dot{fill:var(--hot);stroke:#fff;stroke-width:1.5;pointer-events:none}
+@media(max-width:800px){.twins{grid-template-columns:minmax(0,595px);justify-content:center}.twins .ring{max-width:320px;margin-inline:auto}}
+@media(max-width:600px){.twins .wide{display:none}.twins .narrow{display:block;max-width:360px;margin-inline:auto}}
+</style>
+<section id="methodik" class="meth"><div class="in">
+  <h2><span class="de">Methodik: <span class="nb">Software-Twins</span></span><span class="en" lang="en">Method: software twins</span></h2>
+  <div>
+    <p class="de">Gegenstand der Methodik sind hocheffiziente Softwarearchitekturen für Modellierung, Berechnung und Betrieb technischer Systeme. Die Methodik verallgemeinert Anwendungsprojekte auf dem Gebiet der Software für solche Systeme.</p>
+    <p class="en" lang="en">The method concerns highly efficient software architectures for modelling, calculating and operating technical systems. It generalises applied projects in the field of software for such systems.</p>
+    <p class="de">Das Softwaresystem wird in den Begriffen des technischen Systems aufgebaut: mit denselben Elementen, denselben Verbindungen zwischen ihnen und demselben Zeitverhalten. Ändert sich das technische System, ändert sich die Software nur an der entsprechenden Stelle. Gleichzeitig ablaufende Prozesse werden parallel berechnet, Hilfsberechnungen auf ein Minimum beschränkt.</p>
+    <p class="en" lang="en">The software system is built in the terms of the technical system: with the same elements, the same links between them and the same behaviour over time. If the technical system changes, the software changes only in the corresponding place. Simultaneous processes are calculated in parallel, and auxiliary calculations are kept to a minimum.</p>
+    <p class="de">Der Methodik liegen zwei Prinzipien zugrunde: die strukturelle und die dynamische Entsprechung zwischen Softwaresystem und technischem System. Sie bestimmen die Grenzen der Module, die Hoheit über ihre Daten und den zeitlichen Ablauf ihres Zusammenspiels.</p>
+    <p class="en" lang="en">Two principles underlie the method: structural and dynamic correspondence between the software system and the technical system. They define the boundaries of the modules, the ownership of their data and the timing of their interaction.</p>
+  </div>
+<div class="twins" id="twins">
+  <figure><figcaption><span class="de">Technisches System</span><span class="en" lang="en">Technical system</span></figcaption>
+    <svg class="ring" id="t-ring" viewBox="-152 -152 304 304" aria-hidden="true"></svg></figure>
+  <figure><figcaption><span class="de">Softwaresystem</span><span class="en" lang="en">Software system</span></figcaption>
+    <svg class="wide" id="t-tree" viewBox="0 0 548 304" aria-hidden="true"></svg>
+    <svg class="narrow" id="t-tree-m" viewBox="0 0 330 468" aria-hidden="true"></svg></figure>
 </div>
+<script>
+{
+  // One hierarchy with its direct links, drawn as technical system (ring) and software system (tree; turned sideways on phones).
+  // Elements and links follow fig. 11 of the thesis abstract: [key, first leaf, last leaf + 1, is a leaf].
+  const nodes = [['0', 0, 9], ['1', 0, 4], ['2', 4, 6], ['3', 6, 9], ['1.1', 0, 4], ['2.1', 4, 6], ['3.1', 6, 9],
+    ['1.1.1', 0, 2], ['1.1.2', 2, 4], ['2.1.1', 4, 5, 1], ['2.1.2', 5, 6, 1], ['3.1.1', 6, 9],
+    ['1.1.1.1', 0, 1, 1], ['1.1.1.2', 1, 2, 1], ['1.1.2.1', 2, 3, 1], ['1.1.2.2', 3, 4, 1], ['3.1.1.1', 6, 7, 1], ['3.1.1.2', 7, 8, 1], ['3.1.1.3', 8, 9, 1]]
+    .map(([key, from, to, leaf]) => ({key, from, to, leaf, level: key === '0' ? 0 : key.split('.').length, up: key === '0' ? null : key.includes('.') ? key.replace(/\.\d+$/, '') : '0'}));
+  const by = Object.fromEntries(nodes.map(n => [n.key, n]));
+  // [from, to, both directions]
+  const links = [['1.1.1.1', '1.1.1.2', 1], ['1.1.1.2', '1.1.2.1', 1], ['1.1.2.1', '1.1.2.2', 1], ['1.1.2.2', '3.1.1.1', 1], ['3.1.1.1', '3.1.1.2', 1], ['3.1.1.2', '3.1.1.3', 1],
+    ['3.1.1', '2.1.2'], ['2.1.2', '2.1.1', 1], ['1.1.2.2', '2.1.2', 1], ['1.1.2', '2.1'], ['3.1.1', '2.1'], ['2.1', '1.1'], ['2.1', '3.1'], ['1', '2', 1], ['2', '3']];
+
+  const el = (parent, tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+  const ring = document.getElementById('t-ring'), tree = document.getElementById('t-tree'), side = document.getElementById('t-tree-m');
+  const marker = (svg, id, fill = '#34495e') => el(el(svg, 'marker', {id, viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 6.5, markerHeight: 6.5, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse'}), 'path', {d: 'M0 0.6L8 4L0 7.4Z', fill});
+  const heads = ['ar', 'at', 'am'];
+  [ring, tree, side].forEach((svg, i) => { marker(svg, heads[i]); marker(svg, heads[i] + '-on', '#c92f1b'); });
+
+  // ring geometry
+  const R = [[0, 24], [30, 56], [61, 87], [92, 118], [123, 150]], gap = 2.5, turn = t => t / 9 * 2 * Math.PI - Math.PI / 2;
+  const at = (r, t) => (r * Math.cos(t)).toFixed(2) + ' ' + (r * Math.sin(t)).toFixed(2);
+  const arc = n => {
+    const [r0, r1] = R[n.level], a = turn(n.from), b = turn(n.to), big = b - a > Math.PI ? 1 : 0;
+    return `M${at(r0, a + gap / r0)}L${at(r1, a + gap / r1)}A${r1} ${r1} 0 ${big} 1 ${at(r1, b - gap / r1)}L${at(r0, b - gap / r0)}A${r0} ${r0} 0 ${big} 0 ${at(r0, a + gap / r0)}Z`;
+  };
+  const ringLink = (p, q) => {
+    const fwd = p.from < q.from, a = fwd ? p : q, b = fwd ? q : p; // a lies before b on the circle
+    const mid = n => (R[n.level][0] + R[n.level][1]) / 2, same = a.level === b.level, near = a.to === b.from;
+    const t0 = turn(a.to), t1 = turn(b.from), ra = mid(a), rb = mid(b), d = 14;
+    if (same) { const r = ra - (a.level === 2 ? 6 : near ? (a.level === 3 ? -7 : 0) : 5), s = at(r, t0 - d / r), e = at(r, t1 + d / r), big = 0; return fwd ? `M${s}A${r} ${r} 0 ${big} 1 ${e}` : `M${e}A${r} ${r} 0 ${big} 0 ${s}`; }
+    if (near) { const s = at(a.level > b.level ? ra - 6 : ra + 7, t0 - 12 / ra), e = at(b.level > a.level ? rb - 6 : rb + 7, t1 + 12 / rb); return fwd ? `M${s}L${e}` : `M${e}L${s}`; }
+    const r = ra + 6, t = (turn(b.from) + turn(b.to)) / 2; // from the outer ring over a neighbour, then inwards
+    return `M${at(r, t0 - d / r)}A${r} ${r} 0 0 1 ${at(r, t)}L${at(rb + 3, t)}`;
+  };
+
+  // tree geometry: w and pitch run along the leaves, h and step along the levels; turned swaps the axes
+  const layout = (svg, w, h, pitch, step, dx, turned) => {
+    const x = n => (n.from + n.to) / 2 * pitch + dx, y = n => 1 + n.level * step, k = h / 30, m = pitch / 80;
+    const path = d => turned ? d.replace(/([MHV])([-\d.]+)(?: ([-\d.]+))?/g, (_, c, a, b) => c === 'M' ? `M${b} ${a}` : (c === 'H' ? 'V' : 'H') + a) : d;
+    return {
+      svg,
+      up: (n, u) => path(`M${x(n)} ${y(n)}V${y(n) - 14}H${x(u)}V${y(u) + h}`),
+      box: n => turned ? {x: y(n), y: x(n) - w / 2, width: h, height: w} : {x: x(n) - w / 2, y: y(n), width: w, height: h},
+      bar: n => turned ? `M${y(n)} ${x(n) - w / 2 + 9}h${h}` : `M${x(n) - w / 2} ${y(n) + 10}h${w}`,
+      link: (p, q) => {
+        const s = x(q) > x(p) ? 1 : -1, x0 = x(p) + s * w / 2, x1 = x(q) - s * w / 2;
+        if (p.level === q.level) return path(`M${x0 + s * 3} ${y(p) + (p.level === 2 ? 9 : 20) * k}H${x1 - s * 3}`);
+        if (q.level === 2) return path(`M${x0} ${y(p) + 10 * k}H${p.key === '1.1.2' ? x0 + 38 * m : x0 - 58 * m}V${y(q) + 22 * k}H${x1 - s * 3}`);
+        return path(`M${x0 + 3} ${y(p) + 9 * k}H${x(q)}V${y(q) + h + 3}`);
+      }
+    };
+  };
+  const trees = [layout(tree, 36, 30, 60, 68, 4, false), layout(side, 28, 40, 52, 72, 0, true)];
+
+  const own = {}, talk = [];
+  for (const n of nodes) own[n.key] = n.up === null ? [] : trees.map(t => el(t.svg, 'path', {class: 'own', d: t.up(n, by[n.up])}));
+  for (const n of nodes) {
+    const c = 'n' + (n.leaf ? ' leaf' : '');
+    own[n.key].push(n.level ? el(ring, 'path', {class: c, d: arc(n)}) : el(ring, 'circle', {class: c, r: R[0][1]}));
+    for (const t of trees) { own[n.key].push(el(t.svg, 'rect', {class: c, rx: 6, ...t.box(n)})); el(t.svg, 'path', {class: 'bar', d: t.bar(n)}); }
+  }
+  const drawings = [[ring, ringLink], ...trees.map(t => [t.svg, t.link])];
+  for (const [a, b, both] of links) talk.push(drawings.map(([svg, f], i) =>
+    el(svg, 'path', {class: 'talk', d: f(by[a], by[b]), 'marker-end': `url(#${heads[i]})`, ...(both ? {'marker-start': `url(#${heads[i]})`} : {})})));
+  const dots = drawings.map(([svg]) => el(svg, 'circle', {class: 'dot', r: 5}));
+  const phone = matchMedia('(max-width:600px)'); // same breakpoint as the style sheet
+
+  const hot = (pair, on) => pair.forEach((p, j) => {
+    p.classList.toggle('on', on);
+    for (const m of ['marker-start', 'marker-end']) if (p.hasAttribute(m)) p.setAttribute(m, `url(#${heads[j]}${on ? '-on' : ''})`);
+  });
+  const light = (keys, lines) => {
+    for (const k in own) own[k].forEach(e => e.classList.toggle('on', keys.has(k) && (e.matches('.n') || lines === null)));
+  };
+  const box = document.getElementById('twins'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const place = (i, t) => talk[i].forEach((p, j) => { if (j === (phone.matches ? 1 : 2)) return; const q = p.getPointAtLength(p.getTotalLength() * t); dots[j].setAttribute('cx', q.x); dots[j].setAttribute('cy', q.y); });
+  const mark = i => talk.forEach((pair, j) => hot(pair, i === j));
+  let i = 0, t = 0, last = 0, held = false, visible = true;
+  const start = () => { mark(i); light(new Set([links[i][0]]), 0); place(i, 0); };
+
+  // hover: the element, everything it belongs to, and its direct links
+  nodes.forEach(n => own[n.key].filter(e => e.matches('.n')).forEach(e => e.addEventListener('pointerenter', () => {
+    held = true; dots.forEach(d => d.style.display = 'none');
+    const path = new Set(); for (let k = n.key; k !== null; k = by[k].up) path.add(k);
+    light(path, null);
+    talk.forEach((pair, j) => hot(pair, links[j].includes(n.key)));
+  })));
+  box.addEventListener('pointerleave', () => { if (!held) return; held = false; dots.forEach(d => d.style.display = ''); t = 0; light(new Set(), null); start(); });
+  const seen = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); seen.observe(box);
+
+  start(); place(i, .5);
+  if (!calm) {
+    // a message runs along the same link in both systems at the same time
+    const run = now => {
+      const dt = Math.min(50, now - last); last = now;
+      if (!held && visible) {
+        const before = t; t += dt / 1500;
+        if (before < .75 && t >= .75) light(new Set(links[i].slice(0, 2)), 0);
+        if (t >= 1.25) { t = 0; i = (i + 1) % links.length; start(); }
+        else { const u = Math.min(1, t / .75); place(i, u * u * (3 - 2 * u)); }
+      }
+      requestAnimationFrame(run);
+    };
+    requestAnimationFrame(run);
+  }
+}
+</script>
+</div></section>
+<style>
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-top:clamp(64px,8vw,128px)}
+.sel{margin-top:12px;font-size:clamp(17px,1.35vw,19px);line-height:1.55;max-width:none}
+.sel+.job{margin-top:clamp(28px,3vw,42px)}
+.job figure{margin:0}.pics{display:grid;gap:22px;align-content:start}
+.job img,.job video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--round)}
+.job figcaption{font-size:15px;color:var(--soft);margin-top:10px;line-height:1.45}
+.hd{grid-column:1/-1}
+.when{font:400 16px var(--head);color:var(--soft);margin-top:6px}
+.job .txt{font-size:clamp(17px,1.35vw,19px);line-height:1.55;max-width:none}
+.job .tech{margin-top:12px;font-size:16px;color:var(--soft);max-width:none}
+.job p.go{margin-top:14px}
+.two>div{grid-column:1/-1}
+@media(min-width:801px){.two .pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}}
+.rig{grid-column:1/-1;margin-top:16px!important;padding:clamp(18px,2.6vw,36px);background:var(--card);border-radius:16px}
+.rig h4{font-size:20px;font-weight:400;margin-bottom:14px}
+@media(max-width:600px){.rig svg text{letter-spacing:-.035em}}
+.rig svg{display:block;width:100%;font:400 13px var(--head);fill:var(--ink)}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:14px 40px;align-items:end;margin-top:14px;font:400 16px/1.3 var(--head)}
+.set label{display:grid;gap:2px}.set output{font-variant-numeric:tabular-nums}
+.set input{--p:50%;appearance:none;-webkit-appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer}
+.set input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--cold) var(--p),#d5dbe1 var(--p))}
+.set input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgb(20 30 40/.4)}
+.set input::-moz-range-track{height:8px;border-radius:99px;background:#d5dbe1}
+.set input::-moz-range-progress{height:8px;border-radius:99px;background:var(--cold)}
+.set input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgb(20 30 40/.4)}
+.set .run{padding-bottom:7px}
+@media(max-width:800px){.job{grid-template-columns:minmax(0,1fr)}.set{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projekte"><div class="in">
+  <h2><span class="de">Projekte</span><span class="en" lang="en">Projects</span></h2>
+  <p class="sel de">Auswahl aus wissenschaftlichen, industriellen und eigeninitiierten Projekten.</p>
+  <p class="sel en" lang="en">A selection of research, industrial and self-initiated projects.</p>
+  <article class="job two" id="trainer">
+    <div class="hd">
+      <h3><span class="de">Trainingssystem für das Atmungssystem</span><span class="en" lang="en">Training system for the respiratory system</span></h3>
+      <div class="when"><span class="de">2013 bis 2022</span><span class="en" lang="en">2013 to 2022</span></div>
+    </div>
+    <div class="pics"><figure><video id="tube" poster="assets/atemschlauch.webp" width="600" height="338" muted loop playsinline preload="metadata" aria-label="Atemschlauch, dessen Farbe zwischen Orange und Blau wechselt"><source src="assets/atemschlauch.webm" type="video/webm"><source src="assets/atemschlauch.mp4" type="video/mp4"></video><figcaption><span class="de">Temperatur im Atemschlauch, Illustration mit KI erzeugt</span><span class="en" lang="en">Temperature in the breathing hose, AI-generated illustration</span></figcaption></figure><figure><img src="assets/trainingssystem.webp" width="900" height="675" alt="Laufband mit gebogenem Ausleger, Person mit VR-Brille und Atemgerät vor einer Bildschirmwand" style="object-position:50% 78%"><figcaption><span class="de">Visualisierung der stationären Version</span><span class="en" lang="en">Rendering of the stationary version</span></figcaption></figure></div>
+    <div>
+      <p class="txt de">Gerät zum Training und zur Analyse des Atmungssystems, mit Teilsystemen für die Erwärmung des Gasgemischs, den Atemwiderstand und die Messung mit Verfahren aus der Medizintechnik (Kapnographie, Spirometrie). Zuerst stationär mit virtueller Umgebung auf einem verteilten Rechennetzwerk, danach mobil, batteriebetrieben und drahtlos, mit <a href="#temperaturetube">TemperatureTube</a> als thermischem Modell. Von der Idee bis zur Markteinführung beider Versionen, im Team mit bis zu zehn Ingenieuren.</p>
+      <p class="txt en" lang="en">Device for training and analysing the respiratory system, with subsystems for heating the gas mixture, breathing resistance and measurement by methods from medical technology (capnography, spirometry). First stationary, with a virtual environment on a distributed computing network, then mobile, battery-powered and wireless, with <a href="#temperaturetube">TemperatureTube</a> as its thermal model. From the idea to the market launch of both versions, in a team of up to ten engineers.</p>
+      <p class="tech de">IoT · Edge AI · VR und AR · drahtloses Echtzeit-Rechennetzwerk</p>
+      <p class="tech en" lang="en">IoT · Edge AI · VR and AR · wireless real-time computing network</p>
+    </div>
+  </article>
+  <article class="job two" id="temperaturetube">
+    <div class="hd">
+      <h3><span class="de">TemperatureTube: Temperaturfelder in Kanälen</span><span class="en" lang="en">TemperatureTube: temperature fields in channels</span></h3>
+      <div class="when"><span class="de">2019 bis 2022</span><span class="en" lang="en">2019 to 2022</span></div>
+    </div>
+    <div class="pics"><figure><video poster="assets/rohre-laengs.webp" width="960" height="540" muted loop playsinline preload="metadata" aria-label="Fünf waagerechte Rohre, deren Farbe sich entlang der Länge und mit der Zeit ändert"><source src="assets/rohre-laengs.webm" type="video/webm"><source src="assets/rohre-laengs.mp4" type="video/mp4"></video><figcaption><span class="de">Fünf Rohre in der Längsansicht. Farbe nach Wandtemperatur, von Blau (kalt) bis Magenta (heiß)</span><span class="en" lang="en">Five pipes seen from the side. Colour by wall temperature, from blue (cold) to magenta (hot)</span></figcaption></figure>
+    <figure><video poster="assets/rohre-kamera.webp" width="800" height="450" muted loop playsinline preload="metadata" aria-label="Kamerafahrt entlang der Rohrenden mit unterschiedlichen Durchmessern und Wanddicken"><source src="assets/rohre-kamera.webm" type="video/webm"><source src="assets/rohre-kamera.mp4" type="video/mp4"></video><figcaption><span class="de">Rohre mit verschiedenen Durchmessern und Wanddicken</span><span class="en" lang="en">Pipes with different diameters and wall thicknesses</span></figcaption></figure></div>
+    <div>
+      <p class="txt de">Echtzeit-Simulation der Temperaturfelder in Kanälen mit wechselndem Durchfluss. Sie dient der Berechnung von Wärmeprozessen und dem Aufbau virtueller Umgebungen. Das Modell kam im Trainingssystem für das Atmungssystem zum Einsatz und steigerte die Energieeffizienz der mobilen Version um 20 %.</p>
+      <p class="txt en" lang="en">Real-time simulation of temperature fields in channels with changing flow rate. It is used to calculate thermal processes and to build virtual environments. The model was used in the training system for the respiratory system and raised the energy efficiency of the mobile version by 20 %.</p>
+      <p class="tech">C++17/20 · C# · Unity · Godot · Qt/QML</p>
+      <p class="go"><a href="https://github.com/software-twins/TemperatureTube"><span class="de">TemperatureTube auf GitHub</span><span class="en" lang="en">TemperatureTube on GitHub</span></a></p>
+    </div>
+    <figure class="rig">
+      <h4><span class="de">Prinzip der Berechnung</span><span class="en" lang="en">How the calculation works</span></h4>
+      <svg id="rig" role="img"></svg>
+      <div class="set">
+        <label for="tin"><span><span class="de">Mittlere Zulauftemperatur</span><span class="en" lang="en">Mean inlet temperature</span> <output id="o-tin">55 °C</output></span><input id="tin" type="range" min="35" max="70" step="1" value="55"></label>
+        <label for="vel"><span><span class="de">Strömungsgeschwindigkeit</span><span class="en" lang="en">Flow velocity</span> <output id="o-vel">0,4 m/s</output></span><input id="vel" type="range" min="0.2" max="1" step="0.1" value="0.4"></label>
+        <div class="run"><span class="de">Durchlaufzeit</span><span class="en" lang="en">Transit time</span> <output id="o-run">10 s</output></div>
+      </div>
+      <figcaption><span class="de">Vereinfachte Illustration zu den fünf Rohren, mit KI erstellt. Zu jedem Rohrabschnitt gehört ein Element der Software; das Wasser wandert von Abschnitt zu Abschnitt und tauscht dabei Wärme mit der Wand aus. Beispielrohr 4 m lang, innen 20 mm, Wanddicke nicht maßstäblich.</span><span class="en" lang="en">Simplified illustration of the five pipes, created with AI. Each pipe section has its own software element; the water moves from section to section and exchanges heat with the wall. Example pipe 4 m long, 20 mm inner diameter, wall thickness not to scale.</span></figcaption>
+    </figure>
+  </article>
+  <article class="job two" id="flamesim">
+    <div class="hd">
+      <h3><span class="de">FlameSim: Gasströmung auf der CPU</span><span class="en" lang="en">FlameSim: gas flow on the CPU</span></h3>
+      <div class="when">2026</div>
+    </div>
+    <div class="pics"><figure><img src="assets/flamesim-bild.webp" width="800" height="799" alt="Flamme zwischen zwei würfelförmigen Hindernissen, umgeben von Strömungslinien mit Richtungspfeilen" style="object-position:50% 88%"><figcaption><span class="de">Prinzip der Berechnung, Illustration: Strömungsfeld um die Hindernisse, dargestellt mit Strömungslinien und Richtungspfeilen</span><span class="en" lang="en">Principle of the calculation, illustration: flow field around the obstacles, shown with streamlines and direction arrows</span></figcaption></figure>
+    <figure><video poster="assets/flamesim.webp" width="800" height="450" muted loop playsinline preload="metadata" aria-label="Flamme, die Hindernisse umströmt und sich im wechselnden Wind neigt"><source src="assets/flamesim.webm" type="video/webm"><source src="assets/flamesim.mp4" type="video/mp4"></video><figcaption><span class="de">Flamme mit Hindernissen und bei wechselndem Wind, Ausschnitte aus der Echtzeit-Simulation</span><span class="en" lang="en">Flame with obstacles and in changing wind, excerpts from the real-time simulation</span></figcaption></figure></div>
+    <div>
+      <p class="txt de">Simulationssoftware für Gasströmungen in C++23, eine native Erweiterung der Godot-Engine. Das Verfahren erhält die Masse und rechnet ohne Grafikprozessor. Version 1.0 ist in der Godot Asset Library frei verfügbar. Zurzeit wird die Software erweitert: Strömung und Wärmeübertragung in Kanälen werden gemeinsam berechnet. Geplant ist der Einsatz für die Modellierung des Atmungssystems, ein <a href="#artikel-2027">Artikel</a> dazu ist in Vorbereitung.</p>
+      <p class="txt en" lang="en">Simulation software for gas flow in C++23, a native extension of the Godot engine. The method conserves mass and runs without a graphics processor. Version 1.0 is freely available in the Godot Asset Library. The software is currently being extended to calculate flow and heat transfer in channels together. It is intended for modelling the respiratory system, and an <a href="#artikel-2027">article</a> on this is in preparation.</p>
+      <p class="tech">C++23 · Godot (GDExtension) · GDScript</p>
+      <p class="go"><a href="https://github.com/software-twins/godot-eulerian-flame"><span class="de">FlameSim auf GitHub</span><span class="en" lang="en">FlameSim on GitHub</span></a></p>
+    </div>
+  </article>
+</div></section>
+<style>
+.res h3,.pub h3{margin-top:clamp(28px,3vw,42px)}
+.res p,.pub p{font-size:clamp(17px,1.35vw,19px);line-height:1.55;max-width:none;margin-top:12px}
+.res .themes p{margin-top:4px}
+.res ul{list-style:none;margin:12px 0 0;padding:0;columns:2;column-gap:40px;font-size:clamp(17px,1.35vw,19px);line-height:1.4}
+.res li{break-inside:avoid;padding-bottom:12px;text-wrap:pretty}
+.res .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.pub ol{list-style:none;margin:10px 0 0;padding:0}
+.pub li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:0 20px;padding:11px 0}
+.pub li>b{font:400 17px/1.5 var(--head)}
+.pub li cite{font-style:normal;display:block;line-height:1.4}
+.pub li small{display:block;font-size:15px;line-height:1.45;color:var(--soft);margin-top:3px}
+@media(max-width:800px){.res .themes{grid-template-columns:minmax(0,1fr)}.res ul{columns:1}}
+@media(max-width:560px){.pub li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="forschung" class="res"><div class="in">
+  <h2><span class="de">Forschung und Lehre</span><span class="en" lang="en">Research and teaching</span></h2>
+  <h3><span class="de">Forschungsthemen</span><span class="en" lang="en">Research topics</span></h3>
+  <div class="themes">
+    <div>
+      <div class="when">2020</div>
+      <p class="de">Forschungsarbeit zu hocheffizienten Softwarearchitekturen für die Modellierung und Berechnung von Wärme- und Stoffübertragungsprozessen, auf Basis struktureller und dynamischer Zwillinge technischer Systeme.</p>
+      <p class="en" lang="en">Research on highly efficient software architectures for modelling and calculating heat and mass transfer processes, based on structural and dynamic twins of technical systems.</p>
+    </div>
+    <div>
+      <div class="when">2001</div>
+      <p class="de">Forschungsarbeit zur Mathematik- und Computermodellierung von Wärmetauschprozessen in verfahrenstechnischen Apparaten auf der Grundlage analytischer Lösungen der Differentialgleichungen.</p>
+      <p class="en" lang="en">Research on mathematical and computer modelling of heat exchange processes in process equipment, based on analytical solutions of the differential equations.</p>
+    </div>
+  </div>
+  <h3><span class="de">Lehre</span><span class="en" lang="en">Teaching</span></h3>
+  <ul>
+    <li><span class="de">Numerische Methoden</span><span class="en" lang="en">Numerical methods</span></li>
+    <li><span class="de">Berechnung verfahrenstechnischer Apparate (Wärmeübertrager, Stoffaustauschapparate), Belegarbeiten</span><span class="en" lang="en">Calculation of process equipment (heat exchangers, mass transfer equipment), term projects</span></li>
+    <li><span class="de">Automatisierte Systeme in der Energieversorgung</span><span class="en" lang="en">Automated systems in energy supply</span></li>
+    <li><span class="de">Programmierung numerischer Methoden in Office-Anwendungen</span><span class="en" lang="en">Programming of numerical methods in office applications</span></li>
+    <li><span class="de">Datenbanken, erweitert um NoSQL-Datenbanken</span><span class="en" lang="en">Databases, extended to NoSQL databases</span></li>
+    <li><span class="de">Netzwerktechnologien</span><span class="en" lang="en">Network technologies</span></li>
+    <li><span class="de">Komponentenbasierte verteilte Softwarearchitekturen für technische Systeme</span><span class="en" lang="en">Component-based distributed software architectures for technical systems</span></li>
+  </ul>
+</div></section>
+<section id="publikationen" class="pub"><div class="in">
+  <h2><span class="de">Publikationen</span><span class="en" lang="en">Publications</span></h2>
+  <p class="de">41 Veröffentlichungen, darunter eine Monografie, zwei Schutzrechte und drei registrierte Programme. Hier eine Auswahl; Titel russischer Arbeiten sind übersetzt.</p>
+  <p class="en" lang="en">41 publications, including one monograph, two patents and utility models, and three registered programs. A selection; titles of works in Russian are translated.</p>
+  <h3><span class="de">Wärme- und Stoffübertragung</span><span class="en" lang="en">Heat and mass transfer</span></h3>
+  <ol>
+    <li id="artikel-2027"><b>2027</b><div><cite><span class="de">Physikalische und visuelle Modellierung der Strömung in Kanälen komplexer Geometrie des Atmungssystems bei gekoppelter Hydrodynamik und Wärmeübertragung</span><span class="en" lang="en">Physical and visual modelling of flow in channels of complex geometry in the respiratory system with coupled hydrodynamics and heat transfer</span></cite><small><span class="de">Artikel in Vorbereitung, Erscheinen für 2027 geplant</span><span class="en" lang="en">Article in preparation, publication planned for 2027</span></small></div></li>
+    <li><b>2019</b><div><cite><span class="de">Struktur- und Parametersynthese von Softwaresystemen zur Modellierung technologischer Ausrüstung der chemischen Industrie auf Basis analytischer Lösungen von Aufgaben der mathematischen Physik</span><span class="en" lang="en">Structural and parametric synthesis of software systems for modelling process equipment in the chemical industry, based on analytical solutions of problems in mathematical physics</span></cite><small>S. Alekseev. <span class="de">Monografie, Technische Universität Tambow, 108 Seiten, russisch</span><span class="en" lang="en">Monograph, Tambov State Technical University, 108 pages, in Russian</span></small></div></li>
+    <li><b>2019</b><div><cite>Computer simulation of the gas mixture mixing process in the simulator of self-rescuer in the training complex</cite><small>A. Obukhov, D. Dedov, S. Alekseev, M. Novikova, T. Dyachkova. SGEM 2019 Conference Proceedings, 19, 151–158</small></div></li>
+    <li><b>2019</b><div><cite><span class="de">Computermodell der Längsvermischung in einem Gasstrom bei begrenzter Rechenzeit</span><span class="en" lang="en">Computer model of longitudinal mixing in a gas flow under limited computing time</span></cite><small>S. Alekseev. <span class="de">Vestnik der Staatlichen Technischen Universität Woronesch, 15 (2), 90–97, russisch</span><span class="en" lang="en">Bulletin of Voronezh State Technical University, 15 (2), 90–97, in Russian</span></small></div></li>
+    <li><b>2019</b><div><cite><span class="de">Energieeinsparung in Lüftungssystemen von Räumen</span><span class="en" lang="en">Energy saving in room ventilation systems</span></cite><small>E. Tugolukov, S. Alekseev, T. Dyachkova, E. Burakova, B. Ezzeddin. <span class="de">Vestnik der Staatlichen Technischen Universität Tambow, 25 (1), 109–116, russisch</span><span class="en" lang="en">Bulletin of Tambov State Technical University, 25 (1), 109–116, in Russian</span></small></div></li>
+    <li><b>2017</b><div><cite>Computer model of nonstationary heat exchange</cite><small>E. Tugolukov, S. Alekseev, V. Nemtinov, S. Karpov, A. Zakharov. SGEM 2017 Conference Proceedings, 1, 223–229</small></div></li>
+    <li><b>2006</b><div><cite><span class="de">Wahl der Bauart eines Regenerativ-Wärmeübertragers für die rechnergestützte Auslegung persönlicher Atemgeräte</span><span class="en" lang="en">Choice of a regenerative heat exchanger design for the computer-aided design of personal breathing apparatus</span></cite><small>S. Gudkov, E. Tugolukov, S. Alekseev, E. Filatova, A. Romanenko. <span class="de">Woprosy sowremennoj nauki i praktiki, 2 (4), 69–76, russisch</span><span class="en" lang="en">Voprosy sovremennoy nauki i praktiki, 2 (4), 69–76, in Russian</span></small></div></li>
+  </ol>
+  <h3><span class="de">Softwarearchitektur und Simulation</span><span class="en" lang="en">Software architecture and simulation</span></h3>
+  <ol>
+    <li><b>2020</b><div><cite>Visualization technology and tool selection methods for solving adaptive training complex structural-parametric synthesis problems</cite><small>M. N. Krasnyanskiy, D. L. Dedov, A. D. Obukhov, S. Y. Alekseev. Journal of Computing and Information Science in Engineering, (4), 041001</small></div></li>
+    <li><b>2019</b><div><cite><span class="de">Architekturentwurf von Softwaresystemen, die den Betrieb technologischer Ausrüstung modellieren</span><span class="en" lang="en">Architectural design of software systems that model the operation of process equipment</span></cite><small>S. Alekseev. <span class="de">Advanced Materials &amp; Technologies, (2), 69–80, russisch</span><span class="en" lang="en">Advanced Materials &amp; Technologies, (2), 69–80, in Russian</span></small></div></li>
+    <li><b>2018</b><div><cite>Methodology of software system simulation development for virtual/augmented reality systems</cite><small>S. Alekseev. International Review on Modeling and Simulation (IREMOS), 11 (4), 252–258</small></div></li>
+    <li><b>2018</b><div><cite><span class="de">Einfluss der Darstellung von Elementen eines technischen Systems in der Software auf die Komplexität ihrer Algorithmen</span><span class="en" lang="en">Influence of how elements of a technical system are represented in software on the complexity of its algorithms</span></cite><small>S. Alekseev. <span class="de">Prikaspijskij schurnal: uprawlenije i wysokije technologii, 4 (44), 45–56, russisch</span><span class="en" lang="en">Caspian Journal: Control and High Technologies, 4 (44), 45–56, in Russian</span></small></div></li>
+    <li><b>2016</b><div><cite>Data transfer between asynchronously operating program subsystems in case of computer simulation of technological processes</cite><small>S. Alekseev, A. Zakharov, V. Nemtinov, I. Dyakov, D. Davydova. SGEM 2016 Conference Proceedings, 1, 157–164</small></div></li>
+  </ol>
+  <h3><span class="de">Atemschutz- und Trainingssysteme</span><span class="en" lang="en">Breathing protection and training systems</span></h3>
+  <ol>
+    <li><b>2019</b><div><cite>Development of a virtual training complex for training personnel of industrial enterprises in the rules of operation of insulating breathing apparatus</cite><small>A. Obukhov, M. Krasnyanskiy, S. Alekseev, M. Novikova, T. Dyachkova. SGEM 2019 Conference Proceedings, 19, 225–232</small></div></li>
+    <li><b>2018</b><div><cite>Method for the development of self-contained breathing apparatus using computer modeling</cite><small>V. G. Matveikin, E. N. Tugolukov, S. Yu. Alekseev, A. Yu. Zakharov. International Journal of Engineering &amp; Technology, 7 (3.14), 481–486</small></div></li>
+    <li><b>2018</b><div><cite>A new mobile wireless imitator of mine insulating self-rescuer</cite><small>S. Karpov, S. Alekseev, A. Glebov, A. Arhipov, A. Siukhin. SGEM 2018 Conference Proceedings, 18, 33–39</small></div></li>
+    <li><b>2018</b><div><cite>Virtual training complex for breathing skills practice in self-rescuers</cite><small>S. Karpov, S. Alekseev, A. Glebov, A. Arhipov, A. Siukhin. SGEM 2018 Conference Proceedings, 18, 1021–1027</small></div></li>
+    <li><b>2018</b><div><cite>Development of algorithmic and mathematical support of adaptive training complexes</cite><small>D. Dedov, M. Krasnyanskiy, S. Alekseev, A. Zakharov. SGEM 2018 Conference Proceedings, 18, 279–286</small></div></li>
+  </ol>
+
+</div></section>
+<style>
+.con dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px 40px;margin:clamp(16px,1.8vw,24px) 0 0;font-size:clamp(18px,1.6vw,20px);line-height:1.5}
+.con dt{font:400 16px var(--head);color:var(--soft)}
+.con dd{margin:2px 0 0;white-space:nowrap}
+@media(max-width:860px){.con dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="kontakt" class="con"><div class="in">
+  <h2><span class="de">Kontakt</span><span class="en" lang="en">Contact</span></h2>
+  <dl>
+    <div><dt><span class="de">E-Mail</span><span class="en" lang="en">Email</span></dt><dd><a href="mailto:info.sergei.alekseev@gmail.com">info.sergei.alekseev@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/sergei-alekseev">linkedin.com/in/sergei-alekseev</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/software-twins">github.com/software-twins</a></dd></div>
+  </dl>
+</div></section>
+</main>
+<style>
+.foot{margin-top:clamp(56px,7vw,96px);padding-block:22px 40px;background:var(--card);font-size:15px;line-height:1.6;color:var(--soft)}
+.foot summary{width:max-content;margin-left:-12px;padding:8px 12px;border-radius:9px;color:var(--ink);cursor:pointer;transition:background .2s}
+.foot summary:hover{background:#e4e9ee}
+.foot details>div{padding:6px 0 18px}
+.foot p{max-width:78ch}.foot p+p{margin-top:10px}
+</style>
+<footer class="foot"><div class="in">
+  <details id="impressum"><summary><span class="de">Impressum</span><span class="en" lang="en">Legal notice (Impressum)</span></summary><div>
+    <p><span class="de">Angaben gemäß § 5 DDG</span><span class="en" lang="en">Information according to § 5 DDG (German Digital Services Act)</span></p>
+    <p>Dr. Sergei Alekseev<br>Weisbergerstraße 31<br>85053 Ingolstadt<span class="en" lang="en"><br>Germany</span></p>
+    <p><span class="de">E-Mail</span><span class="en" lang="en">Email</span>: <a href="mailto:info.sergei.alekseev@gmail.com">info.sergei.alekseev@gmail.com</a></p>
+  </div></details>
+  <details id="datenschutz"><summary><span class="de">Datenschutz</span><span class="en" lang="en">Privacy</span></summary><div>
+    <p class="de">Diese Seite verwendet keine Cookies, keine Statistik und keine eingebundenen Inhalte anderer Anbieter. Die gewählte Sprache wird nur in Ihrem Browser gespeichert.</p>
+    <p class="en" lang="en">This page uses no cookies, no analytics and no embedded content from other providers. The chosen language is stored only in your browser.</p>
+    <p class="de">Die Seite liegt bei GitHub Pages, einem Dienst der GitHub, Inc. (USA). Beim Aufruf speichert GitHub die IP-Adresse aus Sicherheitsgründen. Näheres steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>. Verantwortlich für diese Seite ist die im Impressum genannte Person. Wenn Sie eine E-Mail schreiben, werden Ihre Angaben nur zur Beantwortung verwendet. Sie haben das Recht auf Auskunft, Berichtigung und Löschung sowie auf Beschwerde bei einer Datenschutzaufsichtsbehörde.</p>
+    <p class="en" lang="en">The page is hosted on GitHub Pages, a service of GitHub, Inc. (USA). When it is opened, GitHub stores the IP address for security purposes. Details are given in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. The person named in the legal notice is responsible for this page. If you write an email, your details are used only to answer it. You have the right to access, rectification and erasure, and to lodge a complaint with a data protection authority.</p>
+  </div></details>
+</div></footer>
 
 <script>
-  // lightweight active-section highlighting for the rail nav
-  (function(){
-    var links = document.querySelectorAll('nav.rail a');
-    if(!links.length) return;
-    var sections = Array.from(links).map(function(l){
-      return document.getElementById(l.dataset.section);
-    });
-    function onScroll(){
-      var pos = window.scrollY + window.innerHeight * 0.3;
-      var current = sections[0];
-      sections.forEach(function(s){ if(s && s.offsetTop <= pos) current = s; });
-      links.forEach(function(l){
-        l.classList.toggle('active', current && l.dataset.section === current.id);
-      });
+{
+const $ = id => document.getElementById(id), root = document.documentElement;
+/* Rohrmodell: Wasser wandert als Pfropfen durch N Rohrabschnitte (ideale Verdrängung),
+   jeder Abschnitt tauscht Wärme zwischen Wasser, Wand und Umgebung aus. */
+function makeModel(N) {
+  const L = 4, ri = .01, ro = .011, dx = L / N, Ta = 20, ao = 20;
+  const rho = 988.5, cw = 4180, rs = 7800, cs = 462;              // Wasser, Stahl
+  const Cw = rho * cw * Math.PI * ri * ri * dx;                   // J/K je Wasserpfropfen
+  const Cs = rs * cs * Math.PI * (ro * ro - ri * ri) * dx;        // J/K je Wandabschnitt
+  const Ai = 2 * Math.PI * ri * dx, Ao = 2 * Math.PI * ro * dx;
+  const m = {N, L, time: 0, mean: 55, swing: 20, period: 9, v: .4, phase: 0,
+    wall: Array(N).fill(55), slug: Array(N + 1).fill(55), out: 55, lost: 0, inn: 0, gone: 0};
+  m.inlet = () => m.mean + m.swing * Math.sin(2 * Math.PI * m.time / m.period);
+  m.alpha = T => {                                                // Wärmeübergang im Rohr, turbulent
+    const mu = 1e-3 / (.558 + .0198 * T + 1.05e-4 * T * T);
+    const la = Math.sqrt(.303 + 3.03e-3 * T - 1.398e-5 * T * T);
+    const re = m.v * 2 * ri * rho / mu, pr = cw * mu / la;
+    return .021 * re ** .8 * pr ** .43 * la / (2 * ri);
+  };
+  m.water = i => m.phase * m.slug[i] + (1 - m.phase) * m.slug[i + 1];
+  m.step = dt => {
+    const Tin = m.inlet();
+    for (let d = m.v * dt / dx; d > 1e-12;) {                     // Verdrängung
+      const s = Math.min(d, 1 - m.phase);
+      m.slug[0] = (m.slug[0] * m.phase + Tin * s) / (m.phase + s);
+      m.inn += Cw * s * Tin; m.gone += Cw * s * m.slug[N];
+      m.phase += s; d -= s;
+      if (m.phase > 1 - 1e-9) { m.out = m.slug.pop(); m.slug.unshift(Tin); m.phase = 0; }
     }
-    document.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  })();
-</script>
+    const a = m.alpha(m.mean), dq = Array(N + 1).fill(0);
+    for (let i = 0; i < N; i++) {                                 // Wärmeaustausch je Abschnitt
+      const q1 = a * Ai * m.phase * (m.slug[i] - m.wall[i]) * dt;
+      const q2 = a * Ai * (1 - m.phase) * (m.slug[i + 1] - m.wall[i]) * dt;
+      const ql = ao * Ao * (m.wall[i] - Ta) * dt;
+      dq[i] += q1; dq[i + 1] += q2; m.lost += ql;
+      m.wall[i] += (q1 + q2 - ql) / Cs;
+    }
+    for (let j = 0; j <= N; j++) {
+      const w = j === 0 ? m.phase : j === N ? 1 - m.phase : 1;    // Anteil des Pfropfens im Rohr
+      if (w > 1e-6) m.slug[j] -= dq[j] / (Cw * w);
+    }
+    m.time += dt;
+  };
+  m.energy = () => m.slug.reduce((s, T, j) => s + Cw * T * (j === 0 ? m.phase : j === N ? 1 - m.phase : 1), 0)
+    + m.wall.reduce((s, T) => s + Cs * T, 0);
+  return m;
+}
 
+const TXT = {
+  de: {top: innerWidth > 600 ? 'Stahlrohr im Längsschnitt, Wasser fließt von links nach rechts' : 'Stahlrohr, Wasser fließt nach rechts', soft: innerWidth > 600 ? 'Software: ein Element je Rohrabschnitt, Temperaturen in °C' : 'Ein Element je Abschnitt, Werte in °C', time: 'Temperaturen am Zulauf und am Ablauf über der Zeit', wall: 'Wand', water: 'Wasser', sec: 's', dec: ','},
+  en: {top: innerWidth > 600 ? 'Steel pipe, longitudinal section, water flows from left to right' : 'Steel pipe, water flows to the right', soft: innerWidth > 600 ? 'Software: one element per pipe section, temperatures in °C' : 'One element per section, values in °C', time: 'Inlet and outlet temperatures over time', wall: 'Wall', water: 'Water', sec: 's', dec: '.'}
+};
+let lang = 'de', M, G, hist = [], shown = -1;
+const num = (x, d = 1) => x.toFixed(d).replace('.', TXT[lang].dec);
+
+/* Farbe: Rücklauf blau, Vorlauf rot, dazwischen Papierton */
+const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+const rgb = T => { const t = Math.max(0, Math.min(1, (T - 30) / 50)), c = [27,79,150], m = [240,236,226], h = [201,47,27];
+  return t < .5 ? mix(c, m, t * 2) : mix(m, h, t * 2 - 1); };
+const css = c => `rgb(${c})`;
+const inkOn = c => (.299 * c[0] + .587 * c[1] + .114 * c[2]) > 140 ? '#16202b' : '#fff';
+
+function layout() {
+  const svg = $('rig'), W = Math.max(280, svg.clientWidth), N = W > 860 ? 12 : W > 560 ? 8 : W > 400 ? 6 : 5;
+  if (!M || M.N !== N) { const o = M; M = makeModel(N); if (o) { M.mean = o.mean; M.v = o.v; } hist = []; for (let i = 0; i < 1500; i++) tick(1 / 30); }
+  const s = W / N, H = 286, t = 26, wt = 17, wh = 74, b = 154, bh = 48, g = 5;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+  const ph = 2 * wt + wh, edge = 'stroke="#26313c" stroke-opacity=".28"'; // soft outlines, rounded corners
+  let a = `<defs><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#26313c" stroke-width="1.2" stroke-opacity=".3"/></pattern><clipPath id="cp"><rect x="0" y="${t}" width="${W}" height="${ph}" rx="12"/></clipPath>`;
+  for (let i = 0; i < N; i++) a += `<clipPath id="k${i}"><rect x="${i * s + g}" y="${b}" width="${s - 2 * g}" height="${2 * bh}" rx="10"/></clipPath>`;
+  a += `</defs><text x="0" y="14">${TXT[lang].top}</text><g clip-path="url(#cp)">`;
+  for (let j = 0; j <= N; j++) a += `<rect id="s${j}" y="${t + wt}" width="${s + .6}" height="${wh}"/><line id="e${j}" y1="${t + wt}" y2="${t + wt + wh}" stroke="#26313c" stroke-opacity=".16"/>`;
+  for (let i = 0; i < N; i++) a += `<rect id="u${i}" x="${i * s}" y="${t}" width="${s + .6}" height="${wt}"/><rect id="l${i}" x="${i * s}" y="${t + wt + wh}" width="${s + .6}" height="${wt}"/>`;
+  for (const y of [t, t + wt + wh]) a += `<rect x="0" y="${y}" width="${W}" height="${wt}" fill="url(#hat)"/>`;
+  a += `<path d="M0 ${t + wt}H${W}M0 ${t + wt + wh}H${W}" ${edge}/></g><rect x=".5" y="${t}" width="${W - 1}" height="${ph}" rx="12" fill="none" ${edge}/>`;
+  a += `<path d="M14 ${t + wt + wh / 2}H${W - 14}" stroke="#26313c" stroke-dasharray="22 5 4 5" stroke-opacity=".35"/>`;
+  for (let i = 0; i < N; i++) {
+    const x = i * s + g, w = s - 2 * g, c = i * s + s / 2;
+    a += `<path d="M${c} ${t + 1.5 * wt + wh}V${b}" stroke="#7e95b3" stroke-width="1.2"/><circle cx="${c}" cy="${t + 1.5 * wt + wh}" r="3.5" fill="#34495e"/>`;
+    a += `<g clip-path="url(#k${i})"><rect id="a${i}" x="${x}" y="${b}" width="${w}" height="${bh}"/><rect id="b${i}" x="${x}" y="${b + bh}" width="${w}" height="${bh}"/></g>
+      <rect x="${x}" y="${b}" width="${w}" height="${2 * bh}" rx="10" fill="none" ${edge}/>
+      <text id="p${i}" x="${x + 8}" y="${b + 19}">${TXT[lang].wall}</text><text id="q${i}" x="${x + 8}" y="${b + bh + 18}">${TXT[lang].water}</text>
+      <text id="m${i}" x="${x + 8}" y="${b + 40}" font-size="${W > 400 ? 18 : 16}" font-weight="500"></text><text id="n${i}" x="${x + 8}" y="${b + bh + 38}" font-size="${W > 400 ? 18 : 16}" font-weight="500"></text>`;
+  }
+  a += `<text x="0" y="${H - 6}">${TXT[lang].soft}</text>`;
+  svg.innerHTML = a; G = {W, s, N}; shown = -1; paint();
+}
+function tick(dt) {
+  M.step(dt);
+  if (!hist.length || M.time - hist[hist.length - 1][0] > .1) {
+    hist.push([M.time, M.inlet(), M.water(M.N - 1), M.wall[M.N - 1]]);
+    while (hist[0][0] < M.time - 30.2) hist.shift();
+  }
+}
+function paint() {
+  const {s, N} = G, digits = Math.floor(M.time * 5) !== shown;
+  for (let j = 0; j <= N; j++) {
+    const x = (j - 1 + M.phase) * s;
+    $('s' + j).setAttribute('x', x); $('s' + j).setAttribute('fill', css(rgb(M.slug[j])));
+    $('e' + j).setAttribute('x1', x); $('e' + j).setAttribute('x2', x);
+  }
+  for (let i = 0; i < N; i++) {
+    const w = rgb(M.wall[i]), f = rgb(M.water(i));
+    for (const k of ['u', 'l', 'a']) $(k + i).setAttribute('fill', css(w));
+    $('b' + i).setAttribute('fill', css(f));
+    if (digits) {
+      $('m' + i).textContent = num(M.wall[i]); $('n' + i).textContent = num(M.water(i));
+      for (const k of ['p', 'm']) $(k + i).setAttribute('fill', inkOn(w));
+      for (const k of ['q', 'n']) $(k + i).setAttribute('fill', inkOn(f));
+    }
+  }
+  if (digits) { shown = Math.floor(M.time * 5); }
+}
+function read() {
+  for (const e of [$('tin'), $('vel')]) e.style.setProperty('--p', (e.value - e.min) / (e.max - e.min) * 100 + '%');
+  $('o-tin').textContent = $('tin').value + ' °C';
+  $('o-vel').textContent = num(+$('vel').value) + ' m/s';
+  $('o-run').textContent = num(4 / $('vel').value) + ' s';
+  if (M) { M.mean = +$('tin').value; M.v = +$('vel').value; }
+}
+function setLang(l) {
+  lang = l; root.lang = l;
+  $('b-de').setAttribute('aria-pressed', l === 'de'); $('b-en').setAttribute('aria-pressed', l === 'en');
+  $('rig').setAttribute('aria-label', TXT[l].top + '. ' + TXT[l].soft); 
+  read(); layout();
+}
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+for (const l of ['de', 'en']) $('b-' + l).addEventListener('click', () => {
+  setLang(l); try { localStorage.setItem('lang', l); } catch {} try { history.replaceState(null, '', '#' + l); } catch {} });
+for (const id of ['tin', 'vel']) $(id).addEventListener('input', () => { read(); if (still.matches) { for (let i = 0; i < 900; i++) tick(1 / 30); paint(); } });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TXT[h]) setLang(h); });
+let start = location.hash.slice(1); if (!TXT[start]) { start = 'de'; try { start = TXT[localStorage.getItem('lang')] ? localStorage.getItem('lang') : 'de'; } catch {} }
+setLang(start);
+let lastW = $('rig').clientWidth;
+const ro = new ResizeObserver(() => { const w = $('rig').clientWidth; if (w && w !== lastW) { lastW = w; layout(); } }); ro.observe($('rig'));
+if (document.fonts) document.fonts.ready.then(layout);
+const seen = new Set(), io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+io.observe($('rig'));
+const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (still.matches) { v.controls = true; return; } e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause(); }), {threshold: .3});
+document.querySelectorAll('video').forEach(v => {
+  vo.observe(v);
+  // no playable format: show the still image instead of the browser's error message
+  const still = () => { if (!v.isConnected) return; vo.unobserve(v); const p = new Image(v.width, v.height); p.src = v.poster; p.alt = v.getAttribute('aria-label'); v.replaceWith(p); };
+  v.addEventListener('error', still);
+  v.lastElementChild.addEventListener('error', still);
+  // state 3 is also passed through briefly while a source is being chosen, so look again later
+  setTimeout(() => { if (v.error || (v.networkState === 3 && !v.readyState)) still(); }, 3000);
+});
+let last = 0;
+const loop = now => { requestAnimationFrame(loop); if (now - last < 30) return; const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (still.matches || !seen.size) return; tick(dt / 2); tick(dt / 2); paint(); };
+requestAnimationFrame(loop);
+}
+</script>
 </body>
 </html>
